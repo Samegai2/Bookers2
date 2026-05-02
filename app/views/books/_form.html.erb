@@ -1,0 +1,28 @@
+<h2 class="mt-4">New book</h2>
+
+<%= form_with model: book do |f| %>
+  <% if book.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(book.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <% book.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  
+  <div class="field mb-3">
+    <%= f.label :title, class: "mb-2" %>
+    <%= f.text_field :title, autofocus: true, class: "form-control" %>
+  </div>
+
+  <div class="field mb-3">
+    <%= f.label :body, "Opinion", class: "mb-2" %>
+    <%= f.text_area :body, rows: 5, class: "form-control" %>
+  </div>
+
+  <div class="actions mb-3">
+    <%= f.submit "Create Book", class: "btn btn-success" %>
+  </div>
+<% end %>

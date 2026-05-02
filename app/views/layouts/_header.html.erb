@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary mb-4" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Bookers</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <%= link_to root_path, class: "nav-link" do %>
+            <i class="fa-solid fa-home"></i>
+            Home
+          <% end %>
+        </li>
+        <% if authenticated? %>
+          <li class="nav-item">
+            <%= link_to users_path, class: "nav-link" do %>
+              <i class="fa-solid fa-users"></i>
+              Users
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= link_to books_path, class: "nav-link" do %>
+              <i class="fa-solid fa-book-open"></i>
+              Books
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= link_to session_path, data: { turbo_method: :delete }, class: "nav-link" do %>
+              <i class="fa-solid fa-sign-out-alt"></i>
+              Log out
+            <% end %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to about_path, class: "nav-link" do %>
+              <i class="fa-solid fa-link"></i>
+              About
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= link_to new_user_path, class: "nav-link" do %>
+              <i class="fa-solid fa-user-plus"></i>
+              Sign up
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= link_to new_session_path, class: "nav-link" do %>
+              <i class="fa-solid fa-sign-in-alt"></i>
+              Log in
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

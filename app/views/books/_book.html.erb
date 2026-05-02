@@ -1,0 +1,20 @@
+<tr>
+  <td>
+    <%= image_tag book.user.get_profile_image(100, 100) %><br>
+    <%= link_to book.user.name, book.user %>
+  </td>
+  <td><%= link_to book.title, book %></td>
+  <td><%= book.body %></td>
+  <td>
+    <%= link_to "Edit", edit_book_path(book),
+        class: "btn btn-warning" if book.user == Current.user %>
+  </td>
+  <td>
+    <%= link_to "Destroy", book_path(book),
+        data: { 
+          turbo_method: :delete,
+          turbo_confirm: "本当に消しますか？"
+        },
+        class: "btn btn-danger" if book.user == Current.user %>
+  </td>
+</tr>

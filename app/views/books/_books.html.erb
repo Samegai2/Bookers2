@@ -1,0 +1,15 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>title</th>
+      <th>opinion</th>
+      <th colspan="2"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% books.each do |book| %>
+      <%= render "books/book", book: book %>
+    <% end %>
+  </tbody>
+</table>
